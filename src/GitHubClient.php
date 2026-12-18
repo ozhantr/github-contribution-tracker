@@ -33,7 +33,11 @@ final class GitHubClient
                 if (!is_array($item) || !is_int($item['id'] ?? null)) {
                     throw new \UnexpectedValueException('Invalid pull request ID');
                 }
-                $items[$item['id']] = PullRequest::fromSearch($item);
+                $items[$item['id']] = PullRequest::fromSearch([
+                    'repository_url' => $item['repository_url'] ?? null,
+                    'state' => $item['state'] ?? null,
+                    'pull_request' => $item['pull_request'] ?? null,
+                ]);
             }
             if (count($data['items']) < 100 || count($items) >= $total) {
                 break;
