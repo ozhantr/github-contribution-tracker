@@ -1,6 +1,18 @@
 # GitHub Contribution Tracker
 
-See your public pull requests grouped by repository in a GitHub Actions run summary. No personal access token, account sign-in outside GitHub, or external server required.
+**Your open-source contributions. One click. Zero setup.**
+
+[![Contribution report](https://github.com/ozhantr/github-contribution-tracker/actions/workflows/report.yml/badge.svg)](https://github.com/ozhantr/github-contribution-tracker/actions/workflows/report.yml) · [View a real report](https://github.com/ozhantr/github-contribution-tracker/actions/runs/50387737015) · [Fork this repository](https://github.com/ozhantr/github-contribution-tracker/fork)
+
+See which repositories you've contributed to and how many of your public pull requests were merged, are still open, or closed without merging.
+
+**Fork → Run → Discover**
+
+Fork once and enable GitHub Actions if prompted. No personal token, local installation, or configuration required.
+
+[![Sample GitHub Actions report showing 84 public pull requests across 48 repositories, with totals by repository](https://github.com/user-attachments/assets/d75485be-25d3-42aa-bd32-a88b75f383f8)](https://github.com/ozhantr/github-contribution-tracker/actions/runs/50387737015)
+
+*Preview from [the first run](https://github.com/ozhantr/github-contribution-tracker/actions/runs/50387737015). Your report uses the account that starts the workflow.*
 
 ## Run your report
 
