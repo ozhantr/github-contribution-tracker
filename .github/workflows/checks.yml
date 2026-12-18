@@ -2,7 +2,7 @@ name: PHP checks
 on:
   workflow_dispatch:
   push:
-    paths: ['src/**', 'bin/**', 'tests/**', '.github/workflows/**']
+    paths: ['**/*.php', '.github/workflows/**']
   pull_request:
 permissions:
   contents: read
@@ -18,6 +18,15 @@ jobs:
         with:
           php-version: '8.5'
           coverage: none
-          tools: phpunit:12, phpstan:2
-      - run: phpunit tests
-      - run: phpstan analyse --level=6 --no-progress src bin
+          tools: phpunit:12, phpstan:2, php-cs-fixer:3, rector:2
+      - name: PHPUnit
+        run: phpunit tests && php test.php
+      - name: PHPStan level 10
+        if: ${{ !cancelled() }}
+        run: phpstan analyse --level=10 --no-progress src bin report.php
+      - name: PHP-CS-Fixer
+        if: ${{ !cancelled() }}
+        run: php-cs-fixer fix --dry-run --diff --using-cache=no --rules=@PSR12,no_unused_imports src bin tests report.php test.php
+      - name: Rector PHP 8.5
+        if: ${{ !cancelled() }}
+        run: rector process --config=.github/rector.php --dry-run --no-progress-bar
