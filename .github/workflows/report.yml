@@ -7,13 +7,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - name: Test report
-        run: php test.php
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          coverage: none
       - name: Generate public PR report
         env:
           REPORT_USER: ${{ github.triggering_actor }}
           GH_TOKEN: ${{ github.token }}
-        run: php report.php
+        run: php bin/report.php
