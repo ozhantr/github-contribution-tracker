@@ -26,7 +26,7 @@ jobs:
         run: phpstan analyse --level=10 --no-progress src bin report.php
       - name: PHP-CS-Fixer
         if: ${{ !cancelled() }}
-        run: php-cs-fixer fix --dry-run --diff --using-cache=no --rules=@PSR12,no_unused_imports src bin tests report.php test.php
+        run: php-cs-fixer fix --dry-run --diff --using-cache=no --rules=@PSR12,no_unused_imports .
       - name: Rector PHP 8.5
         if: ${{ !cancelled() }}
         run: rector process --config=.github/rector.php --dry-run --no-progress-bar
