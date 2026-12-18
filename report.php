@@ -8,7 +8,8 @@ use Tracker\PullRequest;
 require_once __DIR__ . '/src/bootstrap.php';
 
 // Keep the original CLI and fixture-based smoke test working.
-if (realpath($_SERVER['SCRIPT_FILENAME']) === __FILE__) {
+$script = $_SERVER['SCRIPT_FILENAME'] ?? null;
+if (is_string($script) && realpath($script) === __FILE__) {
     require __DIR__ . '/bin/report.php';
 }
 
