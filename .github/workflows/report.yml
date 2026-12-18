@@ -1,0 +1,19 @@
+name: Contribution report
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test report
+        run: php test.php
+      - name: Generate public PR report
+        env:
+          REPORT_USER: ${{ github.triggering_actor }}
+          GH_TOKEN: ${{ github.token }}
+        run: php report.php
