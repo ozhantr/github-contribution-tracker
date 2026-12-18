@@ -24,12 +24,15 @@ final class GitHubClient
                 throw new \RuntimeException("GitHub search failed on page $page");
             }
             $data = json_decode(implode("\n", $lines), true, 512, JSON_THROW_ON_ERROR);
-            if (!is_array($data['items'] ?? null) || !is_int($data['total_count'] ?? null)) {
+            if (!is_array($data) || !is_array($data['items'] ?? null) || !is_int($data['total_count'] ?? null)) {
                 throw new \UnexpectedValueException('Invalid search response');
             }
             $total = $data['total_count'];
-            $partial = $partial || ($data['incomplete_results'] ?? true);
+            $partial = $partial || ($data['incomplete_results'] ?? true) !== false;
             foreach ($data['items'] as $item) {
+                if (!is_array($item) || !is_int($item['id'] ?? null)) {
+                    throw new \UnexpectedValueException('Invalid pull request ID');
+                }
                 $items[$item['id']] = PullRequest::fromSearch($item);
             }
             if (count($data['items']) < 100 || count($items) >= $total) {
