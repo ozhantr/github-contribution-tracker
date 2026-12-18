@@ -37,9 +37,13 @@ The workflow uses the temporary GitHub Actions token and requests read-only acce
 
 The report runs on PHP 8.5 with the GitHub CLI. It needs no Composer packages. The entry point is `bin/report.php`. The original `php report.php` command still works.
 
-Run `php test.php` for a quick offline smoke test. The separate **PHP checks** workflow installs PHPUnit 12 and PHPStan 2 for development only. To reproduce its checks locally with those tools on your PATH, run:
+Run `php test.php` for a quick offline smoke test. The separate [PHP checks workflow](.github/workflows/checks.yml) installs PHPUnit 12, PHPStan 2, PHP-CS-Fixer 3 and Rector 2 only for development. With those tools on your PATH, run the following from the repository root.
 
 ```sh
-phpunit tests
-phpstan analyse --level=6 --no-progress src bin
+phpunit tests && php test.php
+phpstan analyse --level=10 --no-progress src bin report.php
+php-cs-fixer fix --dry-run --diff --using-cache=no --rules=@PSR12,no_unused_imports .
+rector process --config=.github/rector.php --dry-run --no-progress-bar
 ```
+
+PHPStan checks production code at level 10. The style and upgrade checks only report proposed changes. Dependabot checks GitHub Actions weekly and groups updates into a pull request for review.
