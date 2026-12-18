@@ -2,7 +2,7 @@
 
 **Your open-source contributions. One click. Zero setup.**
 
-[![Contribution report](https://github.com/ozhantr/github-contribution-tracker/actions/workflows/report.yml/badge.svg)](https://github.com/ozhantr/github-contribution-tracker/actions/workflows/report.yml) · [View a real report](https://github.com/ozhantr/github-contribution-tracker/actions/runs/50387737015) · [Fork this repository](https://github.com/ozhantr/github-contribution-tracker/fork)
+[![Contribution report](https://github.com/ozhantr/github-contribution-tracker/actions/workflows/report.yml/badge.svg)](https://github.com/ozhantr/github-contribution-tracker/actions/workflows/report.yml) [![PHP checks](https://github.com/ozhantr/github-contribution-tracker/actions/workflows/checks.yml/badge.svg)](https://github.com/ozhantr/github-contribution-tracker/actions/workflows/checks.yml) · [View a real report](https://github.com/ozhantr/github-contribution-tracker/actions/runs/50389800647) · [Fork this repository](https://github.com/ozhantr/github-contribution-tracker/fork)
 
 See which repositories you've contributed to and how many of your public pull requests were merged, are still open, or closed without merging.
 
@@ -35,4 +35,11 @@ The workflow uses the temporary GitHub Actions token and requests read-only acce
 
 ## Development
 
-Run **php test.php** with PHP 8.1 or later. The tests use fixtures without network access. The workflow runs them before querying GitHub with the preinstalled GitHub CLI.
+The report runs on PHP 8.5 with the GitHub CLI. It needs no Composer packages. The entry point is `bin/report.php`. The original `php report.php` command still works.
+
+Run `php test.php` for a quick offline smoke test. The separate **PHP checks** workflow installs PHPUnit 12 and PHPStan 2 for development only. To reproduce its checks locally with those tools on your PATH, run:
+
+```sh
+phpunit tests
+phpstan analyse --level=6 --no-progress src bin
+```
