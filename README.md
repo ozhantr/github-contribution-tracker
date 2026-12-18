@@ -33,6 +33,10 @@ GitHub Search returns at most the newest 1,000 matches per query. A warning appe
 
 The workflow uses the temporary GitHub Actions token and requests read-only access to repository contents. The report uses public data and is visible to anyone who can view the workflow run. No token needs to be added to repository secrets.
 
+## Contributing
+
+New to open source? Start with a documentation improvement or a small test. Read the [step-by-step contribution guide](CONTRIBUTING.md) for your first branch, commit and pull request. You can also [report a bug or propose a feature](https://github.com/ozhantr/github-contribution-tracker/issues/new/choose).
+
 ## Development
 
 The report runs on PHP 8.5 with the GitHub CLI. It needs no Composer packages. The entry point is `bin/report.php`. The original `php report.php` command still works.
